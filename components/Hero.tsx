@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Hls from "hls.js";
 import styles from "./Hero.module.css";
-
-const VIDEO_SRC = "https://stream.mux.com/r6pXRAJb3005XEEbl1hYU1x01RFJDSn7KQApwNGgAHHbU.m3u8";
 
 const tags = ["Developer", "Designer", "Learner", "Builder"];
 
@@ -23,38 +19,13 @@ const itemVariants = {
 };
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (Hls.isSupported()) {
-      const hls = new Hls({ enableWorker: true });
-      hls.loadSource(VIDEO_SRC);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
-      return () => {
-        hls.destroy();
-      };
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      // Safari native HLS support
-      video.src = VIDEO_SRC;
-      video.addEventListener("loadedmetadata", () => {
-        video.play().catch(() => {});
-      });
-    }
-  }, []);
-
   return (
     <section id="home" className={styles.hero}>
       {/* Video Background */}
       <div className={styles.videoBg}>
         <video
-          ref={videoRef}
           className={styles.bgVideo}
+          src="/hero-bg.mp4"
           autoPlay
           muted
           loop
