@@ -219,14 +219,18 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-full);
   font-size: var(--font-size-sm);
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color var(--transition-fast);
+  transition: all var(--transition-base);
 }
 
 .actionSecondary:hover {
   color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
 }
 
 /* Responsive */
