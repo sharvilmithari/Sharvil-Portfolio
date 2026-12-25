@@ -93,6 +93,28 @@ const projects = [
     githubUrl: "https://github.com/sharvilmithari/CheckMyCode",
     websiteurl: "https://checkmycodeio.vercel.app/",
   },
+  {
+    number: "05",
+    title: "ResearchDesk",
+    subtitle: "AI Market Research Platform",
+    language: "PYTHON / TS",
+    description:
+      "Transformed a rejected internship assessment prototype into a full-stack AI-powered market research and competitive intelligence platform.",
+    problem:
+      "Gathering competitive intelligence and market trends across scattered sources is slow, manual, and often lacks verifiable citations.",
+    solution:
+      "Integrated multiple research APIs with a FastAPI backend and responsive Next.js dashboard to analyze companies, competitors, and market trends into structured reports with source citations.",
+    features: [
+      "Full-stack AI-powered market research & competitive intelligence",
+      "Multi-API research integration for companies, competitors & trends",
+      "Structured research reports with verifiable source citations",
+      "Responsive research dashboard backed by FastAPI & server-side APIs",
+    ],
+    techTags: ["Python", "Next.js", "TypeScript", "FastAPI", "Tavily API"],
+    imageUrl: "/researchdesk.png",
+    githubUrl: "https://github.com/sharvilmithari/ResearchDesk",
+    websiteurl: "https://researchdeskio.vercel.app/",
+  },
 ];
 
 const projectVariants: Variants = {
